@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Anniversary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      overflow:hidden;
+      min-height:100vh;
+      font-family:'Poppins',sans-serif;
+      background:
+        radial-gradient(circle at top left,#ff8cc8 0%,transparent 25%),
+        radial-gradient(circle at bottom right,#ff5fa2 0%,transparent 28%),
+        linear-gradient(135deg,#2b001d,#590036,#12000d);
+      color:white;
+    }
+
+    .bg-pattern{
+      position:fixed;
+      inset:0;
+      background-image:
+      radial-gradient(rgba(255,255,255,.08) 2px, transparent 2px);
+      background-size:40px 40px;
+      opacity:.4;
+      animation:movePattern 18s linear infinite;
+      pointer-events:none;
+    }
+
+    @keyframes movePattern{
+      to{transform:translateY(40px)}
+    }
+
+    .heart{
+      position:fixed;
+      bottom:-50px;
+      color:rgba(255,120,180,.9);
+      animation:floatHeart linear infinite;
+      pointer-events:none;
+      z-index:1;
+      filter:drop-shadow(0 0 10px rgba(255,100,180,.7));
+    }
+
+    @keyframes floatHeart{
+      0%{transform:translateY(0) scale(.7) rotate(0deg);opacity:0}
+      15%{opacity:1}
+      100%{transform:translateY(-120vh) scale(1.5) rotate(360deg);opacity:0}
+    }
+
+    .glass{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(22px);
+      box-shadow:0 25px 70px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glass:before{
+      content:'';
+      position:absolute;
+      inset:-2px;
+      background:linear-gradient(45deg,#ff8ac8,#fff,#ff5da2,#ffd1e6);
+      opacity:.2;
+      filter:blur(18px);
+      z-index:-1;
+      animation:rotateGlow 8s linear infinite;
+    }
+
+    @keyframes rotateGlow{
+      to{transform:rotate(360deg)}
+    }
+
+    .step{display:none;animation:show .9s cubic-bezier(.16,1,.3,1) forwards}
+    .step.active{display:block}
+
+    @keyframes show{
+      from{opacity:0;transform:translateY(40px) scale(.92)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+
+    .love-title{
+      font-family:'Great Vibes',cursive;
+      font-size:clamp(4rem,8vw,7rem);
+      background:linear-gradient(90deg,#fff,#ffd6eb,#ff9fcb,#fff);
+      background-size:300% auto;
+      color:transparent;
+      -webkit-background-clip:text;
+      background-clip:text;
+      animation:shine 5s linear infinite;
+      text-shadow:0 18px 40px rgba(255,120,180,.3);
+    }
+
+    @keyframes shine{
+      to{background-position:300% center}
+    }
+
+    .ring{
+      position:absolute;
+      width:120px;
+      animation:ringFloat 5s ease-in-out infinite;
+      filter:drop-shadow(0 10px 18px rgba(255,220,120,.45));
+    }
+
+    .ring.left{left:7%;top:12%}
+    .ring.right{right:7%;bottom:12%}
+
+    @keyframes ringFloat{
+      0%,100%{transform:translateY(0) rotate(-6deg)}
+      50%{transform:translateY(-20px) rotate(6deg)}
+    }
+
+    .memory-card{
+      background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,230,242,.9));
+      color:#640036;
+      border-radius:28px;
+      box-shadow:0 20px 45px rgba(0,0,0,.22);
+      border:2px solid rgba(255,255,255,.5);
+      transition:.4s;
+    }
+
+    .memory-card:hover{
+      transform:translateY(-8px) scale(1.03);
+    }
+
+    .love-btn{
+      background:linear-gradient(135deg,#ff4d9d,#ff91c3);
+      box-shadow:0 18px 35px rgba(255,80,160,.45);
+    }
+
+    .sparkle{
+      position:fixed;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:white;
+      box-shadow:0 0 15px white;
+      animation:sparkle 2s infinite ease-in-out;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    @keyframes sparkle{
+      0%,100%{transform:scale(0);opacity:0}
+      50%{transform:scale(1.4);opacity:1}
+    }
+
+    .photo-frame{
+      width:220px;
+      height:220px;
+      border-radius:30px;
+      border:4px solid rgba(255,255,255,.35);
+      background:rgba(255,255,255,.15);
+      margin:auto;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(255,120,180,.3);
+      animation:photoFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes photoFloat{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-14px)}
+    }
+
+    .progress-dot{
+      width:12px;
+      height:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.3);
+      transition:.3s;
+    }
+
+    .progress-dot.active{
+      width:36px;
+      background:#ff8fc8;
+    }
+
+    .confetti{
+      position:fixed;
+      top:-20px;
+      width:10px;
+      height:16px;
+      animation:fall 3s linear forwards;
+      z-index:50;
+    }
+
+    @keyframes fall{
+      to{transform:translateY(110vh) rotate(720deg);opacity:0}
+    }
+
+    .kiss{
+      position:fixed;
+      font-size:34px;
+      z-index:60;
+      pointer-events:none;
+      animation:kissFly 2.4s ease-out forwards;
+    }
+
+    @keyframes kissFly{
+      0%{transform:translate(0,0) scale(.6) rotate(0deg);opacity:0}
+      15%{opacity:1}
+      100%{transform:translate(calc(-160px + 320px * var(--x, 1)),-260px) scale(1.8) rotate(25deg);opacity:0}
+    }
+
+    .love-meter{
+      height:14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.22);
+      overflow:hidden;
+      box-shadow:inset 0 0 12px rgba(0,0,0,.25);
+    }
+
+    .love-meter span{
+      display:block;
+      height:100%;
+      width:100%;
+      background:linear-gradient(90deg,#ff4d9d,#ffd1e6,#fff);
+      animation:meterGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes meterGlow{
+      0%,100%{filter:brightness(1)}
+      50%{filter:brightness(1.4)}
+    }
+
+    .typing{
+      overflow:hidden;
+      white-space:nowrap;
+      border-right:3px solid #ff9fcb;
+      display:inline-block;
+      animation:typing 4s steps(40),blink .7s infinite;
+    }
+
+    @keyframes typing{from{width:0}to{width:100%}}
+    @keyframes blink{50%{border-color:transparent}}
+  
+
+    .love-rain {
+      position: fixed;
+      top: -40px;
+      font-size: 24px;
+      z-index: 2;
+      pointer-events: none;
+      animation: rainLove linear forwards;
+    }
+
+    @keyframes rainLove {
+      to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 90;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(10px);
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 700;
+      transition: .3s;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+      background: rgba(255,255,255,.25);
+    }
+
+    .floating-msg {
+      position: fixed;
+      font-size: 18px;
+      color: rgba(255,255,255,.9);
+      font-weight: 700;
+      z-index: 5;
+      pointer-events: none;
+      animation: floatMsg 5s linear forwards;
+      text-shadow: 0 0 18px rgba(255,255,255,.5);
+    }
+
+    @keyframes floatMsg {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.8);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-220px) scale(1.4);
+      }
+    }
+
+    .pulse-heart {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle,#ff8ac8,#ff3d91);
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: .35;
+      animation: pulseHeart 3s infinite ease-in-out;
+      z-index: -1;
+    }
+
+    @keyframes pulseHeart {
+      0%,100% { transform: scale(1); opacity:.25; }
+      50% { transform: scale(1.35); opacity:.45; }
+    }
+
+</style>
+</head>
+<body class="flex items-center justify-center px-4">
+
+  <div class="bg-pattern"></div>
+
+  <img src="https://cdn-icons-png.flaticon.com/512/2589/2589175.png" class="ring left">
+  <img src="https://cdn-icons-png.flaticon.com/512/2589/2589175.png" class="ring right">
+
+  <button class="music-btn" onclick="toggleMusic()">🎵 Love Music</button>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b4b13c59d.mp3?filename=romantic-background-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="relative z-10 w-full max-w-5xl">
+
+    <div class="glass rounded-[2.5rem] p-6 sm:p-10 min-h-[650px] flex flex-col justify-center text-center relative">
+
+      <div class="pulse-heart top-[-40px] left-[-40px]"></div>
+      <div class="pulse-heart bottom-[-40px] right-[-40px]"></div>
+
+      <div class="absolute top-6 left-1/2 -translate-x-1/2 flex gap-2" id="progress"></div>
+
+      <!-- STEP 1 -->
+      <section class="step active">
+        <p class="uppercase tracking-[.4em] text-sm text-pink-100 mb-4">A Special Day Of Love</p>
+        <h1 class="love-title">Happy Anniversary</h1>
+        <p class="max-w-2xl mx-auto text-lg text-white/90 mt-3 leading-8">
+          Every love story is beautiful, but ours is my favorite forever ❤️
+        </p>
+
+        <button onclick="nextStep(); launchConfetti(90)"
+          class="love-btn mt-8 px-9 py-4 rounded-full text-white font-bold text-lg hover:scale-105 transition">
+          Open Love Story 💖
+        </button>
+
+        <button onclick="sendKiss()"
+          class="mt-4 bg-white/20 border border-white/30 px-7 py-3 rounded-full text-white font-semibold hover:bg-white/30 transition">
+          Send A Flying Kiss 😘
+        </button>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step">
+        <h2 class="love-title text-6xl mb-6">Our Journey</h2>
+
+        <div class="grid md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+          <div class="memory-card p-6">
+            <div class="text-5xl mb-4">💌</div>
+            <h3 class="font-bold text-xl mb-2">First Talk</h3>
+            <p>The moment we started talking felt magical and unforgettable.</p>
+          </div>
+
+          <div class="memory-card p-6">
+            <div class="text-5xl mb-4">🌹</div>
+            <h3 class="font-bold text-xl mb-2">Falling In Love</h3>
+            <p>You slowly became the most beautiful part of my life.</p>
+          </div>
+
+          <div class="memory-card p-6">
+            <div class="text-5xl mb-4">💍</div>
+            <h3 class="font-bold text-xl mb-2">Forever Together</h3>
+            <p>Every moment with you feels like home and happiness.</p>
+          </div>
+        </div>
+
+        <button onclick="nextStep()"
+          class="love-btn mt-8 px-9 py-4 rounded-full text-white font-bold hover:scale-105 transition">
+          Continue ✨
+        </button>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step">
+        <h2 class="love-title text-6xl mb-5">Catch My Love</h2>
+        <p class="text-white/90 mb-6">Click the moving heart 7 times to unlock my promise.</p>
+
+        <div id="loveGame" class="relative h-80 rounded-[2rem] bg-white/10 border border-white/20 overflow-hidden max-w-3xl mx-auto">
+          <button id="gameHeart" class="absolute text-6xl hover:scale-125 transition">💖</button>
+          <div class="absolute left-5 top-5 bg-white/20 px-5 py-2 rounded-full font-bold">Love: <span id="loveScore">0</span>/7</div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="step">
+        <h2 class="love-title text-6xl mb-6">You & Me</h2>
+
+        <div class="photo-frame">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1200&auto=format&fit=crop"
+            class="w-full h-full object-cover">
+        </div>
+
+        <p class="max-w-2xl mx-auto mt-8 text-xl text-white/90 leading-9">
+          No matter where life takes us, I promise my heart will always choose you.
+        </p>
+
+        <button onclick="nextStep(); launchConfetti(120)"
+          class="love-btn mt-8 px-9 py-4 rounded-full text-white font-bold hover:scale-105 transition">
+          Final Message 💕
+        </button>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step">
+        <h2 class="love-title text-7xl mb-6">My Forever</h2>
+
+        <p class="typing text-2xl text-pink-100 mb-8">
+          Happy Anniversary My Love ❤️
+        </p>
+
+        <div class="love-meter max-w-xl mx-auto mb-6"><span></span></div>
+
+        <div class="memory-card max-w-3xl mx-auto p-8 text-center">
+          <p class="text-xl leading-10">
+            Thank you for every smile, every memory, every late night conversation, and every little moment that made my life beautiful.
+            
+            You are my happiness, my comfort, my peace, and my forever favorite person.
+          </p>
+        </div>
+
+        <button onclick="restartPage()"
+          class="love-btn mt-8 px-9 py-4 rounded-full text-white font-bold hover:scale-105 transition">
+          Replay Love Story 💞
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+
+    let current = 0;
+    const steps = document.querySelectorAll('.step');
+    let loveScore = 0;
+    const gameHeart = document.getElementById('gameHeart');
+    const loveGame = document.getElementById('loveGame');
+    const loveScoreEl = document.getElementById('loveScore');
+    const progress = document.getElementById('progress');
+
+    steps.forEach((_,i)=>{
+      const d=document.createElement('div');
+      d.className='progress-dot'+(i===0?' active':'');
+      progress.appendChild(d);
+    })
+
+    function updateProgress(){
+      document.querySelectorAll('.progress-dot').forEach((d,i)=>{
+        d.classList.toggle('active',i===current)
+      })
+    }
+
+    function showStep(i){
+      steps.forEach(s=>s.classList.remove('active'));
+      steps[i].classList.add('active');
+      current=i;
+      updateProgress();
+      if(loveGame && i === 2) moveGameHeart();
+    }
+
+    function nextStep(){
+      showStep(current+1)
+    }
+
+    function restartPage(){
+      showStep(0)
+      launchConfetti(120)
+    }
+
+    function moveGameHeart(){
+      const maxX = loveGame.clientWidth - 85;
+      const maxY = loveGame.clientHeight - 85;
+      gameHeart.style.left = Math.random() * maxX + 'px';
+      gameHeart.style.top = Math.random() * maxY + 'px';
+    }
+
+    if(gameHeart){
+      gameHeart.addEventListener('click',()=>{
+        loveScore++;
+        loveScoreEl.textContent = loveScore;
+        launchConfetti(15);
+        if(loveScore >= 7){
+          setTimeout(()=>nextStep(),500);
+        }else{
+          moveGameHeart();
+        }
+      })
+    }
+
+    function sendKiss(){
+      for(let i=0;i<18;i++){
+        const k=document.createElement('div');
+        k.className='kiss';
+        k.innerHTML='😘';
+        k.style.left=(45+Math.random()*10)+'vw';
+        k.style.top=(55+Math.random()*10)+'vh';
+        k.style.animationDelay=(Math.random()*.4)+'s';
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),2500)
+      }
+    }
+
+    function createHearts(){
+      setInterval(()=>{
+        const heart=document.createElement('div');
+        heart.className='heart';
+        heart.innerHTML=['❤️','💖','💕','💗','💘'][Math.floor(Math.random()*5)];
+        heart.style.left=Math.random()*100+'vw';
+        heart.style.fontSize=(18+Math.random()*30)+'px';
+        heart.style.animationDuration=(4+Math.random()*5)+'s';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),9000)
+      },280)
+    }
+
+    function createFloatingMessages(){
+      const msgs = [
+        'I Love You ❤️',
+        'Forever Together 💍',
+        'You Are My Happiness 💖',
+        'My Forever Person 🥺',
+        'Happy Anniversary 🌹',
+        'Endless Love 💞'
+      ];
+
+      setInterval(()=>{
+        const msg = document.createElement('div');
+        msg.className='floating-msg';
+        msg.innerText = msgs[Math.floor(Math.random()*msgs.length)];
+        msg.style.left = Math.random()*85 + 'vw';
+        msg.style.top = 70 + Math.random()*20 + 'vh';
+        document.body.appendChild(msg);
+        setTimeout(()=>msg.remove(),5000)
+      },1800)
+    }
+
+    function createLoveRain(){
+      setInterval(()=>{
+        const rain = document.createElement('div');
+        rain.className='love-rain';
+        rain.innerHTML=['💖','💕','🌹','💘','✨'][Math.floor(Math.random()*5)];
+        rain.style.left=Math.random()*100+'vw';
+        rain.style.animationDuration=(4+Math.random()*4)+'s';
+        document.body.appendChild(rain);
+        setTimeout(()=>rain.remove(),8000)
+      },250)
+    }
+
+    function toggleMusic(){
+      const music=document.getElementById('bgMusic');
+      if(music.paused){
+        music.play();
+      }else{
+        music.pause();
+      }
+    }
+
+    function createSparkles(){
+      for(let i=0;i<40;i++){
+        const s=document.createElement('div');
+        s.className='sparkle';
+        s.style.left=Math.random()*100+'vw';
+        s.style.top=Math.random()*100+'vh';
+        s.style.animationDelay=Math.random()*3+'s';
+        document.body.appendChild(s)
+      }
+    }
+
+    function launchConfetti(amount=100){
+      const colors=['#ff5da2','#ff91c3','#fff','#ffd1e6','#ff80bf'];
+      for(let i=0;i<amount;i++){
+        const c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDelay=Math.random()*1.2+'s';
+        c.style.animationDuration=(2+Math.random()*2)+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4500)
+      }
+    }
+
+    createHearts();
+    createSparkles();
+    createLoveRain();
+    createFloatingMessages();
+
+  </script>
+</body>
+</html>
